@@ -1,0 +1,74 @@
+[
+  {
+    "id": "a1f3c9e2-5b7d-4e1a-9c3f-0d2b6a8e4f11",
+    "symbol": "BTC",
+    "name": "Bitcoin",
+    "amount": 0.5,
+    "buyPrice": 43250.75,
+    "buyDate": "2024-02-14"
+  },
+  {
+    "id": "b2e4d0f3-6c8e-4f2b-8d4a-1e3c7b9f5a22",
+    "symbol": "ETH",
+    "name": "Ethereum",
+    "amount": 4.2,
+    "buyPrice": 2380.4,
+    "buyDate": "2024-03-05"
+  },
+  {
+    "id": "c3f5e1a4-7d9f-4a3c-9e5b-2f4d8c0a6b33",
+    "symbol": "SOL",
+    "name": "Solana",
+    "amount": 55,
+    "buyPrice": 98.15,
+    "buyDate": "2024-04-18"
+  },
+  {
+    "id": "d4a6f2b5-8e0a-4b4d-8f6c-3a5e9d1b7c44",
+    "symbol": "BNB",
+    "name": "BNB",
+    "amount": 12.5,
+    "buyPrice": 312.9,
+    "buyDate": "2023-11-22"
+  },
+  {
+    "id": "e5b7a3c6-9f1b-4c5e-9a7d-4b6f0e2c8d55",
+    "symbol": "ADA",
+    "name": "Cardano",
+    "amount": 3500,
+    "buyPrice": 0.58,
+    "buyDate": "2024-01-09"
+  },
+  {
+    "id": "f6c8b4d7-0a2c-4d6f-8b8e-5c7a1f3d9e66",
+    "symbol": "XRP",
+    "name": "XRP",
+    "amount": 2000,
+    "buyPrice": 0.62,
+    "buyDate": "2024-05-27"
+  },
+  {
+    "id": "07d9c5e8-1b3d-4e7a-9c9f-6d8b2a4e0f77",
+    "symbol": "DOGE",
+    "name": "Dogecoin",
+    "amount": 15000,
+    "buyPrice": 0.095,
+    "buyDate": "2023-12-30"
+  },
+  {
+    "id": "18eae6f9-2c4e-4f8b-8dae-7e9c3b5f1a88",
+    "symbol": "LINK",
+    "name": "Chainlink",
+    "amount": 120,
+    "buyPrice": 14.35,
+    "buyDate": "2024-06-12"
+  },
+  {
+    "id": "29fbf7a0-3d5f-4a9c-9ebf-8fad4c6a2b99",
+    "symbol": "BTC",
+    "name": "Bitcoin",
+    "amount": 0.25,
+    "buyPrice": 61800,
+    "buyDate": "2024-07-03"
+  }
+]
