@@ -70,5 +70,13 @@
     "amount": 0.25,
     "buyPrice": 61800,
     "buyDate": "2024-07-03"
+  },
+  {
+    "symbol": "DOT",
+    "name": "Polkadot",
+    "amount": 10,
+    "buyPrice": 7.25,
+    "buyDate": "2025-06-15",
+    "id": "202faeec-35ce-4959-87bf-6c58942df4ca"
   }
 ]
