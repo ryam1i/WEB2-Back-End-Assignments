@@ -1,16 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import * as repository from '../repositories/assets.repository.js';
 import AppError from '../utils/AppError.js';
-import { validateAsset } from '../../modules/validator.js';
-
-const SORT_FIELDS = ['symbol', 'amount', 'buyPrice', 'buyDate'];
-const DEFAULT_LIMIT = 10;
-const MAX_LIMIT = 50;
-
-function toPositiveInt(value, fallback) {
-  const number = Number(value);
-  return Number.isInteger(number) && number > 0 ? number : fallback;
-}
+import { DEFAULT_LIMIT } from '../config/query.js';
 
 function round(value) {
   return Math.round(value * 100) / 100;
@@ -23,12 +14,15 @@ function compare(a, b, field) {
   return String(a[field]).localeCompare(String(b[field]));
 }
 
-function validate(input) {
-  const { errors, asset } = validateAsset(input);
+function pickFields(input) {
+  const asset = {};
 
-  if (errors.length > 0) {
-    throw new AppError(400, errors.join('; '));
-  }
+  if (input.symbol !== undefined) asset.symbol = input.symbol.trim().toUpperCase();
+  if (input.name !== undefined) asset.name = input.name.trim();
+  if (input.amount !== undefined) asset.amount = input.amount;
+  if (input.buyPrice !== undefined) asset.buyPrice = input.buyPrice;
+  if (input.buyDate !== undefined) asset.buyDate = input.buyDate;
+  if (input.isStaking !== undefined) asset.isStaking = input.isStaking;
 
   return asset;
 }
@@ -62,13 +56,13 @@ export async function getAll(query = {}) {
     );
   }
 
-  if (SORT_FIELDS.includes(query.sort)) {
+  if (query.sort) {
     const direction = query.order === 'desc' ? -1 : 1;
     assets = [...assets].sort((a, b) => compare(a, b, query.sort) * direction);
   }
 
-  const page = toPositiveInt(query.page, 1);
-  const limit = Math.min(toPositiveInt(query.limit, DEFAULT_LIMIT), MAX_LIMIT);
+  const page = Number(query.page) || 1;
+  const limit = Number(query.limit) || DEFAULT_LIMIT;
   const totalItems = assets.length;
   const totalPages = Math.ceil(totalItems / limit);
   const start = (page - 1) * limit;
@@ -90,8 +84,8 @@ export async function getById(id) {
 }
 
 export async function create(input) {
-  const asset = { id: randomUUID(), ...validate(input) };
   const assets = await repository.findAll();
+  const asset = { id: randomUUID(), ...pickFields(input) };
 
   checkDuplicate(assets, asset);
   return repository.save(asset);
@@ -104,7 +98,7 @@ export async function replace(id, input) {
     throw notFound(id);
   }
 
-  const asset = { id, ...validate(input) };
+  const asset = { id, ...pickFields(input) };
 
   checkDuplicate(assets, asset);
   return repository.save(asset);
@@ -118,11 +112,7 @@ export async function patch(id, input) {
     throw notFound(id);
   }
 
-  if (input === null || typeof input !== 'object' || Array.isArray(input)) {
-    throw new AppError(400, 'Request body must be a JSON object');
-  }
-
-  const asset = { id, ...validate({ ...current, ...input }) };
+  const asset = { ...current, ...pickFields(input), id };
 
   checkDuplicate(assets, asset);
   return repository.save(asset);

@@ -1,65 +1,101 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Crypto Portfolio Tracker</title>
-    <link rel="stylesheet" href="/style.css">
-    <script src="/app.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crypto Portfolio Tracker</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
 </head>
 <body>
+  <header>
+    <h1>Crypto Portfolio Tracker</h1>
+    <p>Track the coins you hold and what you paid for them</p>
+  </header>
 
-    <header>
-        <h1>Crypto Portfolio Tracker</h1>
-        <p>Manage your cryptocurrency investments</p>
-    </header>
+  <main>
+    <section class="panel">
+      <h2>Portfolio</h2>
+      <div id="stats" class="stats"></div>
+      <ul id="holdings" class="holdings"></ul>
+    </section>
 
-    <main>
-        <section class="summary">
-            <h2>My Portfolio</h2>
-            <p>Total assets: <span id="asset-count">0</span></p>
-            <p>Total investment: $<span id="total-investment">0.00</span></p>
-        </section>
+    <section class="panel">
+      <form id="controls" class="controls">
+        <label>Search
+          <input type="search" id="search" placeholder="Name or symbol" maxlength="50">
+        </label>
+        <label>Coin
+          <select id="symbol"><option value="">All coins</option></select>
+        </label>
+        <label>Sort by
+          <select id="sort">
+            <option value="">Default</option>
+            <option value="symbol">Symbol</option>
+            <option value="name">Name</option>
+            <option value="amount">Amount</option>
+            <option value="buyPrice">Buy price</option>
+            <option value="buyDate">Buy date</option>
+          </select>
+        </label>
+        <label>Order
+          <select id="order">
+            <option value="asc">Ascending</option>
+            <option value="desc">Descending</option>
+          </select>
+        </label>
+        <label>Per page
+          <select id="limit">
+            <option value="5">5</option>
+            <option value="10" selected>10</option>
+            <option value="20">20</option>
+            <option value="50">50</option>
+          </select>
+        </label>
+        <button type="button" id="reset" class="secondary">Reset</button>
+        <button type="button" id="add" class="primary">Add asset</button>
+      </form>
+    </section>
 
-        <section class="filter">
-            <h2>Search Assets</h2>
-            <input
-                type="text"
-                id="symbol-filter"
-                placeholder="Enter symbol (BTC, ETH, SOL)"
-            >
-            <button id="filter-button">Search</button>
-            <button id="reset-button">Show All</button>
-        </section>
+    <div id="notice" class="notice" role="status" hidden></div>
 
-        <section class="form-section">
-            <h2>Add New Asset</h2>
+    <section class="panel">
+      <div id="list"></div>
+      <nav id="pagination" class="pagination">
+        <button type="button" id="prev" class="secondary">Previous</button>
+        <span id="page-info"></span>
+        <button type="button" id="next" class="secondary">Next</button>
+      </nav>
+    </section>
+  </main>
 
-            <form id="asset-form">
-                <input type="text" id="symbol" placeholder="Symbol (BTC)" required>
-                <input type="text" id="name" placeholder="Coin name" required>
-                <input type="number" id="amount" placeholder="Amount" min="0.00000001" step="any" required>
-                <input type="number" id="buyPrice" placeholder="Buy price" min="0" step="any" required>
-                <input type="date" id="buyDate" required>
+  <dialog id="form-dialog">
+    <form id="asset-form" novalidate>
+      <h2 id="form-title">Add asset</h2>
+      <label>Symbol <input type="text" name="symbol" maxlength="10" placeholder="BTC"></label>
+      <label>Name <input type="text" name="name" maxlength="50" placeholder="Bitcoin"></label>
+      <label>Amount <input type="number" name="amount" step="any" min="0"></label>
+      <label>Buy price (USD) <input type="number" name="buyPrice" step="any" min="0"></label>
+      <label>Buy date <input type="date" name="buyDate"></label>
+      <label class="check"><input type="checkbox" name="isStaking"> Staking</label>
+      <ul id="form-errors" class="form-errors"></ul>
+      <div class="dialog-actions">
+        <button type="button" id="form-cancel" class="secondary">Cancel</button>
+        <button type="submit" class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
 
-                <button type="submit">Add Asset</button>
-            </form>
+  <dialog id="detail-dialog">
+    <h2 id="detail-title"></h2>
+    <dl id="detail-list" class="details"></dl>
+    <div class="dialog-actions">
+      <button type="button" id="detail-close" class="secondary">Close</button>
+    </div>
+  </dialog>
 
-            <p id="message"></p>
-        </section>
-
-        <section class="assets-section">
-            <h2>My Assets</h2>
-            <div id="assets-container">
-                Loading assets...
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <p>Crypto Portfolio Tracker | Node.js Assignment 2</p>
-    </footer>
-
+  <footer>
+    <p>Crypto Portfolio Tracker | Node.js Assignment 2</p>
+  </footer>
 </body>
 </html>

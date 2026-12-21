@@ -1,18 +1,25 @@
 import { Router } from 'express';
 import * as controller from '../controllers/assets.controller.js';
+import validateQuery from '../middleware/validateQuery.js';
+import { validateFullAsset, validatePartialAsset } from '../middleware/validateAsset.js';
+import methodNotAllowed from '../middleware/methodNotAllowed.js';
 
 const router = Router();
 
-router.get('/stats', controller.getStats);
+router.route('/stats')
+  .get(controller.getStats)
+  .all(methodNotAllowed(['GET']));
 
 router.route('/')
-  .get(controller.getAll)
-  .post(controller.create);
+  .get(validateQuery, controller.getAll)
+  .post(validateFullAsset, controller.create)
+  .all(methodNotAllowed(['GET', 'POST']));
 
 router.route('/:id')
   .get(controller.getById)
-  .put(controller.replace)
-  .patch(controller.patch)
-  .delete(controller.remove);
+  .put(validateFullAsset, controller.replace)
+  .patch(validatePartialAsset, controller.patch)
+  .delete(controller.remove)
+  .all(methodNotAllowed(['GET', 'PUT', 'PATCH', 'DELETE']));
 
 export default router;

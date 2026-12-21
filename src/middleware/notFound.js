@@ -1,3 +1,5 @@
-export default function notFound(req, res) {
-  res.status(404).json({ error: 'Not Found', message: `Route ${req.method} ${req.originalUrl} not found` });
+import AppError from '../utils/AppError.js';
+
+export default function notFound(req, res, next) {
+  next(new AppError(404, `Route ${req.method} ${req.originalUrl} not found`));
 }
