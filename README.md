@@ -1,11 +1,12 @@
 # Crypto Portfolio Tracker
 
-WT2, Assignment 1: a small web server on pure Node.js (no frameworks).
+WT2, Assignment 2: an Express app with a layered architecture.
 Idea #19: track the coins you hold and what you paid for them.
 
 ## Run
 
 ```bash
+npm install
 npm start        
 npm run dev      
 ```
@@ -22,17 +23,39 @@ Server: http://localhost:3000 (change the port with the `PORT` environment varia
 | amount   | number        | `0.5`        |
 | buyPrice | number        | `43250.75`   |
 | buyDate  | date string   | `2024-02-14` |
+| isStaking | boolean, optional | `true`  |
 
-Filter field: `symbol` -> `/api/assets?symbol=BTC`
+## API
+
+| Method | URL | Description |
+|--------|-----|-------------|
+| GET    | `/api/assets`       | list of assets, `{ data, pagination }` |
+| GET    | `/api/assets/stats` | portfolio statistics |
+| GET    | `/api/assets/:id`   | one asset |
+| POST   | `/api/assets`       | create |
+| PUT    | `/api/assets/:id`   | replace |
+| PATCH  | `/api/assets/:id`   | partial update |
+| DELETE | `/api/assets/:id`   | delete |
+
+List query parameters: `symbol`, `search`, `sort` (`symbol`, `amount`, `buyPrice`, `buyDate`),
+`order` (`asc`, `desc`), `page`, `limit` (default 10, max 50).
+
+Errors: `{ error, message }`.
 
 ## Structure
 
 ```
-server.js            creates the server, connects the modules
-modules/storage.js   reads and writes data/assets.json
-modules/router.js    routing (Student 2)
-modules/logger.js    request logging (Student 3)
-data/assets.json     data
-public/              frontend (Student 3)
-logs/                requests.log is created here
+server.js              starts the server
+app.js                 Express app: middleware and routes
+src/routes/            URL -> controller
+src/controllers/       HTTP requests and responses
+src/services/          business logic
+src/repositories/      reads and writes data/assets.json
+src/middleware/        404 and error handling
+src/utils/             AppError
+modules/logger.js      request logging
+modules/validator.js   asset validation
+data/assets.json       data
+public/                frontend
+logs/                  requests.log is created here
 ```

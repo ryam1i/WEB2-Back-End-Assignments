@@ -15,19 +15,30 @@ async function loadAssets(symbol = '') {
     try {
         assetsContainer.textContent = 'Loading assets...';
 
-        const url = symbol
-            ? `${API_URL}?symbol=${encodeURIComponent(symbol)}`
-            : API_URL;
+        const assets = [];
+        let page = 1;
+        let totalPages = 1;
 
-        const response = await fetch(url);
+        // The API is paginated, so collect every page
+        do {
+            const params = new URLSearchParams({ page, limit: 50 });
+            if (symbol) {
+                params.set('symbol', symbol);
+            }
 
-        const data = await response.json();
+            const response = await fetch(`${API_URL}?${params}`);
+            const result = await response.json();
 
-        if (!response.ok) {
-            throw new Error(data.error || 'Failed to load assets');
-        }
+            if (!response.ok) {
+                throw new Error(result.message || 'Failed to load assets');
+            }
 
-        displayAssets(data);
+            assets.push(...result.data);
+            totalPages = result.pagination.totalPages;
+            page += 1;
+        } while (page <= totalPages);
+
+        displayAssets(assets);
 
     } catch (error) {
         assetsContainer.textContent = error.message;
@@ -112,7 +123,7 @@ assetForm.addEventListener('submit', async (event) => {
         const result = await response.json();
 
         if (!response.ok) {
-            throw new Error(result.error || 'Failed to add asset');
+            throw new Error(result.message || 'Failed to add asset');
         }
 
         message.textContent = 'Asset added successfully!';

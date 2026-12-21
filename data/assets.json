@@ -72,11 +72,107 @@
     "buyDate": "2024-07-03"
   },
   {
+    "id": "202faeec-35ce-4959-87bf-6c58942df4ca",
     "symbol": "DOT",
     "name": "Polkadot",
     "amount": 10,
     "buyPrice": 7.25,
-    "buyDate": "2025-06-15",
-    "id": "202faeec-35ce-4959-87bf-6c58942df4ca"
+    "buyDate": "2025-06-15"
+  },
+  {
+    "id": "1af23176-383f-446d-8f90-9c6d6f4e81fc",
+    "symbol": "ETH",
+    "name": "Ethereum",
+    "amount": 1.8,
+    "buyPrice": 3520.6,
+    "buyDate": "2024-11-28"
+  },
+  {
+    "id": "5c0c6ec9-76a5-4770-8cde-ab9611f5b3a7",
+    "symbol": "SOL",
+    "name": "Solana",
+    "amount": 20,
+    "buyPrice": 172.4,
+    "buyDate": "2025-01-17"
+  },
+  {
+    "id": "2754b3de-5b0e-482b-9b08-e92abd162a02",
+    "symbol": "AVAX",
+    "name": "Avalanche",
+    "amount": 85,
+    "buyPrice": 36.2,
+    "buyDate": "2024-08-21"
+  },
+  {
+    "id": "bed49a87-26d4-4747-8698-3a200ebe0b01",
+    "symbol": "MATIC",
+    "name": "Polygon",
+    "amount": 1800,
+    "buyPrice": 0.71,
+    "buyDate": "2024-02-29"
+  },
+  {
+    "id": "f1770947-77ed-4ca7-93ad-c0d878cfc7a6",
+    "symbol": "LTC",
+    "name": "Litecoin",
+    "amount": 14,
+    "buyPrice": 84.3,
+    "buyDate": "2023-10-11"
+  },
+  {
+    "id": "38dea5af-cde2-477c-bb9b-86c81a7be180",
+    "symbol": "ATOM",
+    "name": "Cosmos",
+    "amount": 210,
+    "buyPrice": 9.85,
+    "buyDate": "2024-03-19"
+  },
+  {
+    "id": "86bf32cf-09fa-48ca-9279-7d0f6b56fc46",
+    "symbol": "UNI",
+    "name": "Uniswap",
+    "amount": 95,
+    "buyPrice": 10.6,
+    "buyDate": "2025-02-06"
+  },
+  {
+    "id": "11698b84-2736-4b00-bdfb-27a49d873316",
+    "symbol": "TON",
+    "name": "Toncoin",
+    "amount": 340,
+    "buyPrice": 5.42,
+    "buyDate": "2025-03-24"
+  },
+  {
+    "id": "4bf6d078-e1bb-4d13-b162-f5c197e03f15",
+    "symbol": "BTC",
+    "name": "Bitcoin",
+    "amount": 0.12,
+    "buyPrice": 94150,
+    "buyDate": "2025-04-30"
+  },
+  {
+    "id": "858db840-7975-42f0-8696-9ba296f35812",
+    "symbol": "XLM",
+    "name": "Stellar",
+    "amount": 6000,
+    "buyPrice": 0.112,
+    "buyDate": "2024-09-14"
+  },
+  {
+    "id": "56089753-c0d2-4240-9c77-2a04837a932d",
+    "symbol": "NEAR",
+    "name": "NEAR Protocol",
+    "amount": 420,
+    "buyPrice": 4.95,
+    "buyDate": "2025-05-08"
+  },
+  {
+    "id": "7812b5d9-5d0a-4d79-894a-890e509a43d4",
+    "symbol": "ADA",
+    "name": "Cardano",
+    "amount": 1500,
+    "buyPrice": 0.74,
+    "buyDate": "2025-07-22"
   }
 ]
