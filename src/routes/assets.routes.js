@@ -3,8 +3,11 @@ import * as controller from '../controllers/assets.controller.js';
 import validateQuery from '../middleware/validateQuery.js';
 import { validateFullAsset, validatePartialAsset } from '../middleware/validateAsset.js';
 import methodNotAllowed from '../middleware/methodNotAllowed.js';
+import validateId from '../middleware/validateId.js';
 
 const router = Router();
+
+router.param('id', validateId);
 
 router.route('/stats')
   .get(controller.getStats)

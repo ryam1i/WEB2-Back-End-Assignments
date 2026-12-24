@@ -1,4 +1,3 @@
-import { randomUUID } from 'node:crypto';
 import * as repository from '../repositories/assets.repository.js';
 import AppError from '../utils/AppError.js';
 import { DEFAULT_LIMIT } from '../config/query.js';
@@ -17,12 +16,10 @@ function compare(a, b, field) {
 function pickFields(input) {
   const asset = {};
 
-  if (input.symbol !== undefined) asset.symbol = input.symbol.trim().toUpperCase();
-  if (input.name !== undefined) asset.name = input.name.trim();
+  if (input.coinId !== undefined) asset.coinId = input.coinId;
   if (input.amount !== undefined) asset.amount = input.amount;
   if (input.buyPrice !== undefined) asset.buyPrice = input.buyPrice;
   if (input.buyDate !== undefined) asset.buyDate = input.buyDate;
-  if (input.isStaking !== undefined) asset.isStaking = input.isStaking;
 
   return asset;
 }
@@ -31,30 +28,20 @@ function notFound(id) {
   return new AppError(404, `Asset with ID ${id} does not exist`);
 }
 
-function checkDuplicate(assets, asset) {
-  const duplicate = assets.find(
-    (item) => item.id !== asset.id && item.symbol === asset.symbol && item.buyDate === asset.buyDate
-  );
+async function checkDuplicate(asset, excludeId = null) {
+  const duplicate = await repository.findDuplicate(asset.coinId, asset.buyDate, excludeId);
 
   if (duplicate) {
-    throw new AppError(409, `Asset ${asset.symbol} bought on ${asset.buyDate} already exists`);
+    throw new AppError(409, `Asset ${duplicate.symbol} bought on ${asset.buyDate} already exists`);
   }
 }
 
 export async function getAll(query = {}) {
-  let assets = await repository.findAll();
-
-  if (query.symbol) {
-    const symbol = query.symbol.trim().toUpperCase();
-    assets = assets.filter((asset) => asset.symbol === symbol);
-  }
-
-  if (query.search) {
-    const search = query.search.trim().toLowerCase();
-    assets = assets.filter(
-      (asset) => asset.name.toLowerCase().includes(search) || asset.symbol.toLowerCase().includes(search)
-    );
-  }
+  // filter and search are done by the database (WHERE)
+  let assets = await repository.findAll({
+    symbol: query.symbol ? query.symbol.trim().toUpperCase() : undefined,
+    search: query.search ? query.search.trim() : undefined,
+  });
 
   if (query.sort) {
     const direction = query.order === 'desc' ? -1 : 1;
@@ -84,49 +71,55 @@ export async function getById(id) {
 }
 
 export async function create(input) {
-  const assets = await repository.findAll();
-  const asset = { id: randomUUID(), ...pickFields(input) };
+  const asset = pickFields(input);
 
-  checkDuplicate(assets, asset);
-  return repository.save(asset);
+  await checkDuplicate(asset);
+  return repository.create(asset);
 }
 
 export async function replace(id, input) {
-  const assets = await repository.findAll();
+  await getById(id);
 
-  if (!assets.some((item) => item.id === id)) {
+  const asset = pickFields(input);
+
+  await checkDuplicate(asset, id);
+
+  const updated = await repository.update(id, asset);
+
+  if (!updated) {
     throw notFound(id);
   }
 
-  const asset = { id, ...pickFields(input) };
-
-  checkDuplicate(assets, asset);
-  return repository.save(asset);
+  return updated;
 }
 
 export async function patch(id, input) {
-  const assets = await repository.findAll();
-  const current = assets.find((item) => item.id === id);
+  const current = await getById(id);
+  const asset = {
+    coinId: current.coinId,
+    amount: current.amount,
+    buyPrice: current.buyPrice,
+    buyDate: current.buyDate,
+    ...pickFields(input),
+  };
 
-  if (!current) {
+  await checkDuplicate(asset, id);
+
+  const updated = await repository.update(id, asset);
+
+  if (!updated) {
     throw notFound(id);
   }
 
-  const asset = { ...current, ...pickFields(input), id };
-
-  checkDuplicate(assets, asset);
-  return repository.save(asset);
+  return updated;
 }
 
 export async function remove(id) {
-  const assets = await repository.findAll();
-  const rest = assets.filter((item) => item.id !== id);
+  const removed = await repository.remove(id);
 
-  if (rest.length === assets.length) {
+  if (!removed) {
     throw notFound(id);
   }
-
-  await repository.replaceAll(rest);
 }
 
 export async function getStats() {

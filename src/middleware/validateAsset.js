@@ -1,17 +1,15 @@
 import AppError from '../utils/AppError.js';
+import { MAX_ID } from '../config/query.js';
 
-const FIELDS = ['symbol', 'name', 'amount', 'buyPrice', 'buyDate', 'isStaking'];
-const REQUIRED = ['symbol', 'name', 'amount', 'buyPrice', 'buyDate'];
+const FIELDS = ['coinId', 'amount', 'buyPrice', 'buyDate'];
+const REQUIRED = ['coinId', 'amount', 'buyPrice', 'buyDate'];
 const LABELS = {
-  symbol: 'Symbol',
-  name: 'Name',
+  coinId: 'Coin',
   amount: 'Amount',
   buyPrice: 'Buy price',
   buyDate: 'Buy date',
-  isStaking: 'Staking flag',
 };
 
-const SYMBOL_PATTERN = /^[A-Za-z0-9]{1,10}$/;
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
 function isRealDate(value) {
@@ -30,21 +28,9 @@ function today() {
 }
 
 const rules = {
-  symbol(value) {
-    if (typeof value !== 'string' || value.trim() === '') {
-      return 'Symbol must be a non-empty string';
-    }
-    if (!SYMBOL_PATTERN.test(value.trim())) {
-      return 'Symbol must be 1-10 letters or digits';
-    }
-  },
-
-  name(value) {
-    if (typeof value !== 'string' || value.trim() === '') {
-      return 'Name must be a non-empty string';
-    }
-    if (value.trim().length > 50) {
-      return 'Name must be at most 50 characters';
+  coinId(value) {
+    if (!Number.isInteger(value) || value < 1 || value > MAX_ID) {
+      return `Coin must be selected by a whole number ID from 1 to ${MAX_ID}`;
     }
   },
 
@@ -61,8 +47,8 @@ const rules = {
     if (typeof value !== 'number') {
       return 'Buy price must be a number';
     }
-    if (value < 0) {
-      return 'Buy price cannot be negative';
+    if (value <= 0) {
+      return 'Buy price must be greater than zero';
     }
   },
 
@@ -72,12 +58,6 @@ const rules = {
     }
     if (value > today()) {
       return 'Buy date cannot be in the future';
-    }
-  },
-
-  isStaking(value) {
-    if (typeof value !== 'boolean') {
-      return 'Staking flag must be true or false';
     }
   },
 };
