@@ -6,6 +6,7 @@ import logger from './src/middleware/logger.js';
 import notFound from './src/middleware/notFound.js';
 import errorHandler from './src/middleware/errorHandler.js';
 import assetsRouter from './src/routes/assets.routes.js';
+import coinsRouter from './src/routes/coins.routes.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(__dirname, 'public');
@@ -22,6 +23,7 @@ app.get('/', (req, res) => {
 app.use(express.static(PUBLIC_DIR));
 
 app.use('/api/assets', assetsRouter);
+app.use('/api/coins', coinsRouter);
 
 app.use(notFound);
 app.use(errorHandler);
